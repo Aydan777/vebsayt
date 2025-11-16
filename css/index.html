@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="az">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Reseptlər — Yeni Dizayn</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{--bg:#f3f9fb; --card:#ffffff; --muted:#6b7280; --accent:#06b6d4; --pill:#eef9f8; --glass:rgba(255,255,255,0.6);}
+    *{box-sizing:border-box}
+    body{margin:0; font-family:Inter,system-ui,Segoe UI,Roboto,Arial; background:linear-gradient(180deg,#111827 0%, #0b1220 100%); display:flex; align-items:flex-start; justify-content:center; padding:28px}
+
+    /* viewport frame */
+    .viewport{width:100%; max-width:980px; border-radius:14px; background:var(--bg); overflow:hidden; box-shadow:0 30px 60px rgba(2,6,23,0.6)}
+
+    /* top bar */
+    .top{display:flex; align-items:center; gap:14px; padding:18px 22px; background:#111827; color:#fff}
+    .hamburger{width:44px;height:44px;border-radius:10px;background:rgba(255,255,255,0.04);display:flex;align-items:center;justify-content:center;font-weight:700}
+    .title{font-size:16px;font-weight:600}
+
+    main{padding:36px 44px}
+
+    /* categories */
+    .cats{display:flex;gap:14px;align-items:center;margin-bottom:26px}
+    .cat{min-width:96px;background:linear-gradient(180deg,rgba(255,255,255,0.9),rgba(250,250,255,0.8));border-radius:14px;padding:12px;display:flex;flex-direction:column;align-items:center;gap:8px;box-shadow:0 6px 18px rgba(2,6,23,0.06)}
+    .cat .icon{width:54px;height:54px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(135deg,#fff,#f3f9ff)}
+    .cat img{width:40px;height:40px;object-fit:contain}
+    .cat span{font-size:13px;color:var(--muted)}
+
+    .hero{text-align:center;margin:10px 0 30px}
+    .hero h1{margin:0;font-size:26px}
+    .hero p{margin:8px 0 0;color:var(--muted)}
+
+    /* grid */
+    .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    .card{background:var(--card);border-radius:12px;padding:12px;overflow:hidden;box-shadow:0 10px 30px rgba(2,6,23,0.06)}
+    .card .media{position:relative;border-radius:10px;overflow:hidden;height:160px}
+    .badge{position:absolute;right:10px;top:10px;background:rgba(255,255,255,0.9);padding:6px;border-radius:50%;width:34px;height:34px;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 14px rgba(2,6,23,0.08)}
+    .card img{width:100%;height:100%;object-fit:cover;display:block}
+    .card h3{font-size:15px;margin:10px 0 6px}
+    .meta{display:flex;gap:10px;align-items:center;color:var(--muted);font-size:13px}
+    .meta .dot{width:6px;height:6px;border-radius:50%;background:#d1d5db;display:inline-block}
+
+    /* newsletter */
+    .newsletter{margin-top:28px;padding:22px;border-radius:12px;background:linear-gradient(90deg,#e8fbf7,#f1fbff);display:flex;justify-content:space-between;align-items:center}
+    .newsletter .left{max-width:62%}
+    .newsletter h3{margin:0 0 6px}
+    .newsletter p{margin:0;color:var(--muted)}
+    .subscribe{display:flex;gap:10px;align-items:center}
+    .subscribe input{padding:12px 14px;border-radius:10px;border:1px solid rgba(2,6,23,0.06);min-width:220px}
+    .subscribe button{padding:12px 16px;border-radius:10px;border:0;background:#0f172a;color:#fff;font-weight:600}
+
+    /* bottom sign-up sheet mimic */
+    .sheet{position:fixed;left:50%;transform:translateX(-50%);bottom:24px;width:min(820px,96%);background:linear-gradient(180deg,#ffffff,#fafcff);border-radius:16px;box-shadow:0 30px 60px rgba(2,6,23,0.35);padding:18px;display:flex;flex-direction:column;gap:12px}
+    .sheet .row{display:flex;gap:12px}
+    .btn{flex:1;padding:12px;border-radius:10px;border:1px solid rgba(2,6,23,0.06);font-weight:700}
+    .btn.primary{background:linear-gradient(90deg,#06b6d4,#0ea5a4);color:#fff;border:0}
+
+    /* responsive */
+    @media (max-width:900px){.grid{grid-template-columns:repeat(2,1fr)} .card .media{height:140px} .cats{overflow:auto;padding-bottom:8px}}
+    @media (max-width:600px){main{padding:20px} .grid{grid-template-columns:1fr} .newsletter{flex-direction:column;align-items:flex-start} .sheet{width:94%;left:50%}}
+  </style>
+</head>
+<body>
+  <div class="viewport">
+    <header class="top">
+      <div class="hamburger">≡</div>
+      <div class="title">Untitled</div>
+    </header>
+
+    <main>
+      <section class="cats">
+        <div class="cat"><div class="icon"><img src="https://picsum.photos/seed/food1/400/300" alt="placeholder image" class="recipe-image"></div><span>Breakfast</span></div>
+        <div class="cat"><div class="icon"><img src="https://picsum.photos/seed/food2/400/300" alt="placeholder image" class="recipe-image"></div><span>Vegan</span></div>
+        <div class="cat"><div class="icon"><img src="https://picsum.photos/seed/food3/400/300" alt="placeholder image" class="recipe-image"></div><span>Meat</span></div>
+        <div class="cat"><div class="icon"><img src="https://picsum.photos/seed/food4/400/300" alt="placeholder image" class="recipe-image"></div><span>Dessert</span></div>
+        <div class="cat"><div class="icon"><img src="https://picsum.photos/seed/food5/400/300" alt="placeholder image" class="recipe-image"></div><span>Lunch</span></div>
+        <div class="cat"><div class="icon"><img src="https://picsum.photos/seed/food6/400/300" alt="placeholder image" class="recipe-image"></div><span>Chocolate</span></div>
+      </section>
+
+      <section class="hero"><h1>Simple and tasty recipes</h1><p>Seçilmiş, dadlı və hazırlanması asan reseptlər.</p></section>
+
+      <section class="grid">
+        <!-- cards (9) -->
+        <article class="card">
+          <div class="media"><img src=https://assets.weforum.org/article/image/MerKXt0nVO-wxRhqsUMvJdU4il_ztA2Q6DKAJRYHHCg.jpg alt="placeholder image" class="recipe-image"><div class="badge">♡</div></div>
+          <h3>Big and Juicy Wagyu Beef Cheeseburger</h3>
+          <div class="meta"><span>30 min</span><span class="dot"></span><span>Snack</span></div>
+        </article>
+
+        <article class="card">
+          <div class="media"><img src=https://dynamic-media-cdn.tripadvisor.com/media/photo-o/28/a5/39/33/anjal.jpg?w alt="placeholder image" class="recipe-image"><div class="badge">♡</div></div>
+          <h3>Fresh Lime Roasted Salmon with Ginger Sauce</h3>
+          <div class="meta"><span>30 min</span><span class="dot"></span><span>Fish</span></div>
+        </article>
+
+        <article class="card">
+          <div class="media"><img src=https://images.squarespace-cdn.com/content/v1/6352a78e5626a94602c08c5e/847804e5-3c96-4f66-9cf1-4f7a887e5ba9/unsplash-image-eeqbbemH9-c.jpg?format alt="placeholder image" class="recipe-image"><div class="badge">♡</div></div>
+          <h3>Strawberry Oatmeal Pancake with Honey Syrup</h3>
+          <div class="meta"><span>30 min</span><span class="dot"></span><span>Breakfast</span></div>
+        </article>
+
+        <article class="card">
+          <div class="media"><img src=https://images.unsplash.com/photo-1511690656952-34342bb7c2f2?auto alt="placeholder image" class="recipe-image"><div class="badge">♡</div></div>
+          <h3>Fresh and Healthy Mixed Mayonnaise Salad</h3>
+          <div class="meta"><span>20 min</span><span class="dot"></span><span>Healthy</span></div>
+        </article>
+
+        <article class="card">
+          <div class="media"><img src="https://images.squarespace-cdn.com/content/v1/6352a78e5626a94602c08c5e/847804e5-3c96-4f66-9cf1-4f7a887e5ba9/unsplash-image-eeqbbemH9-c.jpg?format=2500w" alt="placeholder image" class="recipe-image"><div class="badge">♡</div></div>
+          <h3>Chicken Meatballs with Cream Cheese</h3>
+          <div class="meta"><span>30 min</span><span class="dot"></span><span>Meat</span></div>
+        </article>
+
+        <article class="card">
+          <div class="media"><img src=https://www.maxi-eat.com/modules/smartblog/images/16-single-default.jpg alt="placeholder image" class="recipe-image"><div class="badge">♡</div></div>
+          <h3>Fruity Pancake with Orange &amp; Blueberry</h3>
+          <div class="meta"><span>30 min</span><span class="dot"></span><span>Sweet</span></div>
+        </article>
+
+        <article class="card">
+          <div class="media"><img src="https://iamafoodblog.b-cdn.net/wp-content/uploads/2025/06/one-pot-hainanese-chicken-7113.webp" alt="placeholder image" class="recipe-image"><div class="badge">♡</div></div>
+          <h3>The Best Easy One Pot Chicken and Rice</h3>
+          <div class="meta"><span>30 min</span><span class="dot"></span><span>Snack</span></div>
+        </article>
+
+        <article class="card">
+          <div class="media"><img src=https://miro.medium.com/v2/resize:fit:4800/format:webp/1*aZkorGpX907Zio5hZwkqUw.jpeg alt="placeholder image" class="recipe-image"><div class="badge">♡</div></div>
+          <h3>The Creamiest Creamy Chicken and Bacon Pasta</h3>
+          <div class="meta"><span>30 min</span><span class="dot"></span><span>Noodles</span></div>
+        </article>
+
+        <article class="card">
+          <div class="media"><img src=https://jessicainthekitchen.com/wp-content/uploads/2021/06/Mediterrean-Chickpea-Salad01972.jpg alt="placeholder image" class="recipe-image"><div class="badge">♡</div></div>
+          <h3>Delicious Salad Bowl</h3>
+          <div class="meta"><span>10 min</span><span class="dot"></span><span>Healthy</span></div>
+        </article>
+      </section>
+
+      <div class="newsletter">
+        <div class="left"><h3>Deliciousness to your inbox</h3><p>Abunə olun və həftəlik ən yaxşı reseptləri alın.</p></div>
+        <div class="subscribe"><input placeholder="E-poçt ünvanınız"><button>Subscribe</button></div>
+      </div>
+
+    </main>
+  </div>
+
+  <div class="sheet">
+    <div style="font-weight:700">Qeydiyyatdan keç və xüsusi reseptlər al</div>
+    <div class="row">
+      <button class="btn primary">Sign up</button>
+      <button class="btn">Log in</button>
+    </div>
+  </div>
+</body>
+</html>
